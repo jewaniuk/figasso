@@ -1,12 +1,12 @@
-# architecture
+# Architecture
 
-figasso is one package for academic figures that mix schematics, diagrams and data plots on one canvas, with svg as the core format. it succeeds fatplotlib, which stays reference only.
+figasso is one package for academic figures that mix schematics, diagrams, and data plots on one canvas, with SVG as the core format. It succeeds fatplotlib, which stays as reference only.
 
-this record holds the decisions that span layers. each layer gets its own `docs/design/<layer>.md` when it is designed. revisit at first release.
+This record holds the decisions that span layers. Each layer gets its own `docs/design/<layer>.md` when it is designed. Revisit at first release.
 
-## the pyramid
+## The pyramid
 
-each layer is a subpackage of `figasso`. a layer imports only from layers below it, and layers on the same line are independent of each other. `lint-imports` checks this (contracts in `pyproject.toml`).
+Each layer is a subpackage of `figasso`. A layer imports only from layers below it, and layers on the same line are independent of each other. `lint-imports` checks this, using the contracts in `pyproject.toml`.
 
 ```
 output
@@ -27,31 +27,31 @@ geometry | theme
 - **figure**: the canvas, placing content, panel labels, output targets
 - **output**: writing files, and the `figasso` cli
 
-## canvas and lengths
+## Canvas and lengths
 
-- you draw in a y-up canvas. at build, points are mapped into y-down pt; no flip transform is written into the svg, so text and imported svg stay upright
-- a length is either **scaling** (canvas units, grows with the canvas) or **fixed** (pt or em, the same size at any canvas scale). line widths and font sizes are usually fixed, positions usually scaling. this split must stay easy to understand
+- You draw in a y-up canvas. At build, points are mapped into y-down pt. No flip transform is written into the SVG, so text and imported SVG stay upright.
+- A length is either **scaling** (canvas units, which grow with the canvas) or **fixed** (pt or em, the same size at any canvas scale). Line widths and font sizes are usually fixed, and positions usually scaling. This split must stay easy to understand.
 
-## svg
+## SVG
 
-- merged classes: one per element, with typed fields and geometry methods (bounds, transforms) on the same class
-- three tiers:
-  - typed core: the common elements and attributes, checked
-  - escape hatches: `attrs=` on any element, a generic `Element`, and `Raw` markup
-  - import: existing svg files brought in as elements
-- everything is emittable as svg. each other output warns on what it can't render rather than failing silently
-- filters, blend modes and masks are planned (jewaniuk/tasks#170)
+- Classes are merged: one per element, with typed fields and geometry methods (bounds, transforms) on the same class.
+- There are three tiers:
+  - **typed core**: the common elements and attributes, checked
+  - **escape hatches**: `attrs=` on any element, a generic `Element`, and `Raw` markup
+  - **import**: existing SVG files brought in as elements
+- Everything is emittable as SVG. Each other output warns about what it cannot render rather than failing silently.
+- Filters, blend modes, and masks are planned (jewaniuk/tasks#170).
 
-## css
+## CSS
 
-figasso writes css from python data (theme tokens as css variables, animation) and never reads hand-written css.
+figasso writes CSS from Python data (theme tokens as CSS variables, and animation) and never reads hand-written CSS.
 
-## animation
+## Animation
 
-- a python timeline model, independent of any one output
-- outputs in order: css (for html slides), then frames (mp4, gif). smil is optional, blender is long term (jewaniuk/tasks#171)
-- svgs carry stable, meaningful ids with a per-figure prefix, so several figures can share one page, and tokens are css variables
+- Animation is a Python timeline model, independent of any one output.
+- Outputs come in this order: CSS (for HTML slides), then frames (mp4, gif). SMIL is optional, and Blender is long term (jewaniuk/tasks#171).
+- SVGs carry stable, meaningful ids with a per-figure prefix, so several figures can share one page, and tokens are CSS variables.
 
-## tests
+## Tests
 
-only where truly useful: core behaviour, anything risky (parsers, saved data), and a regression test per bug fixed. each test should be easy to understand. visual output is checked by eye, not by tests.
+Tests are written only where truly useful: core behaviour, anything risky (parsers, saved data), and a regression test for each bug fixed. Each test should be easy to understand. Visual output is checked by eye, not by tests.
