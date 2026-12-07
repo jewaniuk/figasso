@@ -1,0 +1,57 @@
+[project]
+name = "figasso"
+version = "0.1.0"
+description = "academic figures from python, rendered as svg"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "jewaniuk", email = "jacob.ewaniuk@queensu.ca" }
+]
+requires-python = ">=3.14"
+dependencies = []
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "import-linter>=2.17",
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+# imports sorted, and functions kept small enough to read (`C901` is flake8's mccabe complexity, at its default of 10,
+# and `PLR0917` counts positional arguments only, so a function taking its options by keyword is never flagged)
+extend-select = ["I", "C901", "PLR0911", "PLR0912", "PLR0915", "PLR0917"]
+
+[tool.importlinter]
+root_package = "figasso"
+
+# the layer pyramid (docs/design/architecture.md): a layer imports only from layers below it, and layers sharing a line
+# (`|`) are independent of each other
+[[tool.importlinter.contracts]]
+name = "layers"
+type = "layers"
+containers = ["figasso"]
+layers = [
+    "output",
+    "figure",
+    "plot | anim",
+    "text",
+    "svg | layout",
+    "geometry | theme",
+]
+
+[[tool.importlinter.contracts]]
+name = "layout imports geometry only"
+type = "forbidden"
+source_modules = ["figasso.layout"]
+forbidden_modules = ["figasso.theme"]
