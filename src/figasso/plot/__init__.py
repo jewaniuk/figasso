@@ -1,1 +1,1 @@
-"""data plots built from svg, text and layout."""
+"""Data plots built from SVG elements, text, and layout."""

@@ -9,3 +9,28 @@ python library (`import figasso`, cli `figasso`) for academic figures that mix s
 - `uv` manages the environment: `uv run`, `uv add`
 - code mode switches per session; core api design is done in suggestion mode where possible
 - tests only where truly useful (core behaviour, regressions), each easy to understand
+
+## code documentation style
+
+follows `~/projects/eve`. google-style docstrings with explicit type hints.
+
+- **sentences**, with capitals and full punctuation: module docstrings, and the summary line and description paragraphs of function and class docstrings
+- **lowercase, no trailing period**: inline `#` comments, and the entries under `Args:`, `Returns:`, `Raises:` and `Attributes:`
+
+```python
+"""Reading a measurement's `Params` class, and loading its values from the config file."""
+
+RANGE_KEYS = ("start", "stop", "step")  # every key of a sweep given as a range, in order
+
+
+def read_declarations(params_cls: type[P]) -> Declarations[P]:
+    """Read every declaration on a `Params` class, along with the value type set by each annotation.
+
+    Args:
+        params_cls: class declaring the measurement's inputs and outputs
+
+    Returns:
+        every declaration, sorted by what it declares, with each label and value type resolved
+    """
+    # also runs if the loop exits early through `break` or an exception
+```

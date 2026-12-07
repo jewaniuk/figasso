@@ -1,1 +1,1 @@
-"""the grid that places panels on the canvas, with space tweaked per panel."""
+"""The grid that places panels on the canvas, with its space tweaked per panel."""

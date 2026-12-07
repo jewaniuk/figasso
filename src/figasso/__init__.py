@@ -1,1 +1,1 @@
-"""academic figures from python, rendered as svg."""
+"""Academic figures from Python, rendered as SVG."""

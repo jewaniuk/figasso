@@ -1,1 +1,1 @@
-"""the canvas: placing content, panel labels and output targets."""
+"""The canvas, with content placement, panel labels, and output targets."""

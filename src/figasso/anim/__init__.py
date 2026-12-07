@@ -1,1 +1,1 @@
-"""the python timeline model for animating figures."""
+"""The Python timeline model for animating figures."""

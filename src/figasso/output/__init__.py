@@ -1,1 +1,1 @@
-"""writing figures to svg, css and frames, warning on what each output can't render."""
+"""Writing figures to SVG, CSS, and frames, warning about whatever each output cannot render."""

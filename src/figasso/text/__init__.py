@@ -1,1 +1,1 @@
-"""text set as embedded glyph outlines."""
+"""Text set as embedded glyph outlines."""
