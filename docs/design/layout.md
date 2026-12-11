@@ -9,7 +9,7 @@ This record is **provisional**. It is accepted once growing and tree-generator h
 Every figure is one flat grid, and the figure object is that grid. You picture the lines that separate the parts of the figure, then fill the cells by slicing:
 
 ```python
-fig = fa.Figure(rows=3, cols=2, width="columnwidth", height="3.8in", heights=(2, 3, 3))
+fig = fa.Figure(rows=3, cols=2, width="columnwidth", height=3.8 * inch, heights=(2, 3, 3))
 fig[0, 0] = fid
 fig[1, 0] = rate
 fig[2, 0] = sweep
@@ -30,17 +30,19 @@ Every item has an **inner box** (what aligns: a plot's rectangle, a colorbar's s
 
 ## Track sizes
 
+Lengths are unit constants, never strings (see `geometry.md`). Keywords such as `"auto"`, `"textwidth"` and `"columnwidth"` stay strings, typed as literals.
+
 `heights` and `widths` give one entry per track. Each entry sizes the track's **inner** extent, so equal entries mean equal data areas whatever labels hang off them. An entry is one of three things:
 
 - a number: a share of the leftover space
-- a length such as `"2.2in"` or `"1em"`: fixed
+- a length such as `2.2 * inch` or `1 * em`: fixed
 - `"auto"`, the default: the size its content asks for (a drawing's aspect, a legend's or colorbar's natural size). A track whose content asks for nothing (only plots) takes an equal share of the leftover space, as CSS `auto` tracks do
 
 The figure's `width` comes from the target (`"textwidth"`, `"columnwidth"`) or a length. Its `height` is solved when aspects determine it. Otherwise it is required, with an error that says so. Conflicting constraints raise an error naming them; a share is never silently ignored.
 
 ## Gaps
 
-`row_gap` and `col_gap` (default `"1em"`) set the space between the inner boxes of neighbouring tracks. A tuple sets each line on its own, e.g. `row_gap=("0.5em", "1em")`. Outer boxes also keep a minimum clearance, so decorations push neighbours further apart only where they would collide.
+`row_gap` and `col_gap` (default `1 * em`) set the space between the inner boxes of neighbouring tracks. A tuple sets each line on its own, e.g. `row_gap=(0.5 * em, 1 * em)`. Outer boxes also keep a minimum clearance, so decorations push neighbours further apart only where they would collide.
 
 ## Items
 
@@ -50,7 +52,7 @@ Layout options are keywords on the content, next to `label`:
 - `aspect`: a fixed width / height of the inner box
 - `label`: `False` skips the panel label, a string replaces the letter
 
-Fixed sizes that belong to one item stay on it, e.g. a colorbar's `thickness="1em"`.
+Fixed sizes that belong to one item stay on it, e.g. a colorbar's `thickness=1 * em`.
 
 ## Relations across tracks
 
@@ -89,9 +91,9 @@ growing: widths are left out, because column 0 holds only plots (leftover space)
 
 ```python
 key = fa.Legend(entries, align="left")
-bar = fa.Colorbar(cmap, norm, thickness="1em", label="Generation Rate [Hz]")
+bar = fa.Colorbar(cmap, norm, thickness=1 * em, label="Generation Rate [Hz]")
 
-fig = fa.Figure(rows=3, cols=2, width="columnwidth", height="3.8in", heights=(2, 3, 3))
+fig = fa.Figure(rows=3, cols=2, width="columnwidth", height=3.8 * inch, heights=(2, 3, 3))
 fig[0, 0] = fid
 fig[1, 0] = rate
 fig[2, 0] = sweep
@@ -109,7 +111,7 @@ row 2  c   d   f
 ```
 
 ```python
-fig = fa.Figure(rows=3, cols=3, width="textwidth", height="3in", labels="columns")
+fig = fa.Figure(rows=3, cols=3, width="textwidth", height=3 * inch, labels="columns")
 fig[0:2, 0:2] = a
 fig[2, 0] = c
 fig[2, 1] = d

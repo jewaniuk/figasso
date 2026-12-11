@@ -18,7 +18,7 @@ geometry | theme
 ```
 
 - **geometry**: points, vectors, transforms and lengths
-- **theme**: design tokens (colours, strokes, fonts)
+- **theme**: fonts, default widths, light and dark colour sets, and colour handling
 - **svg**: one class per svg element
 - **layout**: the grid that places panels, with space tweaked per panel
 - **text**: text as glyph outlines, fonts always embedded
@@ -31,6 +31,8 @@ geometry | theme
 
 - You draw in a y-up canvas. At build, points are mapped into y-down pt. No flip transform is written into the SVG, so text and imported SVG stay upright.
 - A length is either **scaling** (canvas units, which grow with the canvas) or **fixed** (pt or em, the same size at any canvas scale). Line widths and font sizes are usually fixed, and positions usually scaling. This split must stay easy to understand.
+- Lengths are written with unit constants (`2.2 * inch`, `1 * em`), never strings, and a bare number is in canvas units. Everything is pt internally. See `geometry.md`.
+- figasso is numpy throughout. Any array-like is accepted as input and converted once.
 
 ## SVG
 
@@ -44,7 +46,7 @@ geometry | theme
 
 ## CSS
 
-figasso writes CSS from Python data (theme tokens as CSS variables, and animation) and never reads hand-written CSS.
+figasso writes CSS from Python data (theme colours as CSS variables, and animation) and never reads hand-written CSS.
 
 ## Animation
 
