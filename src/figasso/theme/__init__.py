@@ -1,1 +1,1 @@
-"""Design tokens (colours, strokes, and fonts) shared by every layer, and written out as CSS variables."""
+"""The house style shared by every figure: fonts, default widths, and light and dark colors, with colors written out as CSS variables."""

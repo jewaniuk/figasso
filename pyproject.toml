@@ -47,7 +47,8 @@ layers = [
     "plot | anim",
     "text",
     "svg | layout",
-    "geometry | theme",
+    "theme",
+    "geometry",
 ]
 
 [[tool.importlinter.contracts]]

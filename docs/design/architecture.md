@@ -6,6 +6,8 @@ This record holds the decisions that span layers. Each layer gets its own `docs/
 
 ## The pyramid
 
+figasso is written in American English (`Color`, `color`).
+
 Each layer is a subpackage of `figasso`. A layer imports only from layers below it, and layers on the same line are independent of each other. `lint-imports` checks this, using the contracts in `pyproject.toml`.
 
 ```
@@ -14,11 +16,12 @@ figure
 plot | anim
 text
 svg | layout        (layout imports geometry only)
-geometry | theme
+theme
+geometry
 ```
 
 - **geometry**: points, vectors, transforms and lengths
-- **theme**: fonts, default widths, light and dark colour sets, and colour handling
+- **theme**: fonts, default widths, light and dark color sets, and color handling
 - **svg**: one class per svg element
 - **layout**: the grid that places panels, with space tweaked per panel
 - **text**: text as glyph outlines, fonts always embedded
@@ -46,7 +49,7 @@ geometry | theme
 
 ## CSS
 
-figasso writes CSS from Python data (theme colours as CSS variables, and animation) and never reads hand-written CSS.
+figasso writes CSS from Python data (theme colors as CSS variables, and animation) and never reads hand-written CSS.
 
 ## Animation
 
