@@ -12,6 +12,7 @@ fatplotlib put colors, opacities and line widths behind one `Token("name")` type
 - Fonts and widths are defined once, so a figure's geometry is identical in both color sets.
 - Colors come as a **light** and a **dark** set inside the theme, not two themes. Nothing ties a set to an output: papers, slides or anything else may use either.
 - Default widths are what plots fall back on (axis lines, ticks). Anything drawn by hand takes a number, such as `width=0.6 * pt`. There are no named width constants.
+- `Theme(colors=..., font=..., sizes=Sizes(...), widths=Widths(...))`, all keyword-only with defaults, so `Theme()` works and overriding one size keeps the rest. `colors` is the `Colors` subclass itself and `font` one family name (default `"New Computer Modern"`, to match LaTeX papers). `Sizes` (in em): `label`, `tick`, `legend`, `panel`. `Widths` (in pt): `axis`, `tick`, `grid`, `line`. Every field is a `Length`. The lists grow with the plot port (tick length, panel label weight); a separate math font waits for text (jewaniuk/tasks#165).
 
 ## Colors
 
@@ -23,7 +24,8 @@ class Colors(fa.Colors):  # the base defines fg, bg, grid and muted
     signal = fa.Color("#6ce4bd", dark="#5fd3c6")
     bg = fa.Color("#ffffff", dark="#1e1e1e")  # overrides a base color
 
-theme = fa.Theme(colors=Colors, font="Inter", widths=..., sizes=...)
+
+theme = fa.Theme(colors=Colors, font="Inter", sizes=fa.Sizes(tick=0.9 * em))
 line = Line(xs, ys, stroke=Colors.pump)
 glow = fa.Mix(Colors.signal, Colors.bg, 0.7)
 ```
@@ -31,8 +33,8 @@ glow = fa.Mix(Colors.signal, Colors.bg, 0.7)
 - Each name is written once, with its values. A dark value falls back to light, so no name can be missing from a set.
 - When the class is defined, each attribute becomes a named reference. `Colors.pump` resolves per color set at build, and is `var(--pump)` (with the figure's id prefix) in CSS output. Editors still see a `Color`, so names are autocompleted and typos fail in the editor.
 - figasso names only the colors its own plots need. Users override them like any other name.
-- A literal hex string (`"#ff0000"`) is accepted wherever a color goes, and is the same in both sets.
-- Checking that type checkers accept the class-to-reference step is the first thing to settle when building.
+- A literal color value is accepted wherever a color goes, and is the same in both sets. It is a hex string (`"#ff0000"` or `"#ff000080"`) or 3 or 4 channels in any array-like: integers run from 0 to 255, as in 8-bit images, and floats from 0 to 1, as in matplotlib. One float makes every channel 0 to 1, so `(1.0, 0, 0)` is red and `(1, 0, 0)` nearly black. A channel out of range raises rather than being clipped. Short hex (`"#f00"`) and css color names (`"red"`) are not accepted.
+- `Colors` names each color first defined in it or a subclass (`__init_subclass__`), so no metaclass is needed and type checkers see a plain `Color`. A color reused elsewhere (an alias, a dataclass default) keeps its first name, and a color in any other class stays a literal. `Colors.resolve(color, color_set)` looks a named color up by name on the theme's subclass, so an override reaches every use of the base name, figasso's own plots included. A name missing from the theme's subclass raises: every named color belongs there, and anything else is a literal value.
 
 ## Sharing a theme
 
@@ -42,7 +44,7 @@ A multi-figure project keeps its `Colors` class and `Theme` in one module (`them
 
 Color handling lives in theme for now, in its own module, and may later become a layer of its own.
 
-- `Color`: RGBA as numpy floats, parsed from hex strings and written back to hex, with an optional dark value and the name set by `Colors`
+- `Color`: RGBA as numpy floats, read from any color value and written out as hex, floats 0 to 1 or integers 0 to 255 (`to_hex`, `to_rgba`, `to_rgba255`), with an optional dark value and the name set by `Colors`
 - oklab, the perceptual space colors blend in by default, and `Mix`, a blend of two colors that may be named, resolved per color set
 - the color half of colormaps: stops and sampled colors, which may be named. The data half (norms, scales) belongs to plot
 

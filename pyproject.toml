@@ -9,7 +9,9 @@ authors = [
     { name = "jewaniuk", email = "jacob.ewaniuk@queensu.ca" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "numpy>=2.5.5",
+]
 
 [build-system]
 requires = ["uv_build>=0.13.9,<0.14.0"]
@@ -56,3 +58,7 @@ name = "layout imports geometry only"
 type = "forbidden"
 source_modules = ["figasso.layout"]
 forbidden_modules = ["figasso.theme"]
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"

@@ -43,10 +43,15 @@ x = 3.0  # canvas units
 - One `Affine` class covers every transform: translate, rotate, scale, skew, reflection and any composition. It holds the six numbers of SVG's `matrix(a b c d e f)`. Anything beyond affine cannot be written in SVG, so no other transform types are planned.
 - `Affine` is immutable, and composing two is one small matrix product.
 - `affine.points(p)` maps points and `affine.vectors(v)` maps directions and offsets, which skip the translation. Each runs one vectorized product over an `(N, 2)` array, never a loop.
+- `Affine` writes no SVG itself. svg writes `matrix(a b c d e f)` from its six numbers, with the shared number formatter that rounds everything it writes.
+
+## Angles
+
+Angles are plain floats in radians, as in `math` and numpy. `deg` (π/180) is imported from `figasso.units` alongside the lengths, so `Affine.rotate(30 * deg)` and `Affine.rotate(np.pi / 6)` are the same. A bare `rotate(30)` means 30 radians, which users coming from SVG or matplotlib have to learn. Rotations are counterclockwise in the y-up canvas.
 
 ## Boxes
 
-`Box` (x0, y0, x1, y1) serves layout's inner and outer boxes and svg's bounds, with union, containment and named corners (`"top left"`) for anchors.
+`Box` (x0, y0, x1, y1) serves layout's inner and outer boxes and svg's bounds, with union, containment and named anchors (`"top left"`, `"top"`, `"center"`). Boxes are always y-up, so top is the larger y: everything stays y-up until the final map to the page.
 
 ## Paths
 
