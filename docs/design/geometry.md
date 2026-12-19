@@ -43,6 +43,7 @@ x = 3.0  # canvas units
 - One `Affine` class covers every transform: translate, rotate, scale, skew, reflection and any composition. It holds the six numbers of SVG's `matrix(a b c d e f)`. Anything beyond affine cannot be written in SVG, so no other transform types are planned.
 - `Affine` is immutable, and composing two is one small matrix product.
 - `affine.points(p)` maps points and `affine.vectors(v)` maps directions and offsets, which skip the translation. Each runs one vectorized product over an `(N, 2)` array, never a loop.
+- `Affine.flip_y(height)` maps a y-up box of that height to y-down, for writing escape-hatch SVG from y-up data (see `svg.md`).
 - `Affine` writes no SVG itself. svg writes `matrix(a b c d e f)` from its six numbers, with the shared number formatter that rounds everything it writes.
 
 ## Angles
