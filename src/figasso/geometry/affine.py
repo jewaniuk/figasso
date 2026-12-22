@@ -84,6 +84,21 @@ class Affine:
         """
         return cls(b=math.tan(y_angle), c=math.tan(x_angle))
 
+    @classmethod
+    def flip_y(cls, height: float) -> Affine:
+        """Make a transform that turns y-up points into the y-down coordinates of a box `height` tall.
+
+        The box's bottom edge maps to `y = 0` at the top and back, so it is its own inverse. Escape hatches use it to
+        write plain svg from y-up data.
+
+        Args:
+            height: height of the box
+
+        Returns:
+            transform mapping `(x, y)` to `(x, height - y)`
+        """
+        return cls(d=-1.0, f=height)
+
     def __matmul__(self, inner: Affine) -> Affine:
         return Affine(
             a=self.a * inner.a + self.c * inner.b,

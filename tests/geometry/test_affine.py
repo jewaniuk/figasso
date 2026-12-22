@@ -35,3 +35,8 @@ def test_canvas_to_page_flips_y():
 def test_singular_inverse_raises():
     with pytest.raises(ValueError):
         _ = Affine.scale(np.float64(0)).inverse()
+
+
+def test_flip_y_swaps_bottom_and_top():
+    flip = Affine.flip_y(3)
+    np.testing.assert_allclose(flip.points([[1, 0], [1, 3], [2, 1]]), [[1, 3], [1, 0], [2, 2]])

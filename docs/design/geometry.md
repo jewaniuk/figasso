@@ -56,7 +56,7 @@ Angles are plain floats in radians, as in `math` and numpy. `deg` (π/180) is im
 
 ## Paths
 
-Built in svg (jewaniuk/tasks#164), decided here: a path is an `(N, 2)` array of vertices plus an array of commands (move, line, cubic, quadratic, close), so transforming it is one product. SVG arcs are converted to cubics when the path is made, since arcs do not survive an affine cleanly; the error is far below visible. Circles and ellipses stay exact as their own elements.
+Built in svg (jewaniuk/tasks#164), decided here: a path is an `(N, 2)` array of vertices plus an array with one command per vertex (move, line, cubic, close), so transforming it is one product. Quadratics are stored as the equal cubic. SVG arcs are converted to cubics when the path is made, since arcs do not survive an affine cleanly; the error is far below visible. Circles and ellipses stay exact as their own elements.
 
 ## Canvas to page
 
