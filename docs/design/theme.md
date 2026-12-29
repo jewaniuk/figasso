@@ -8,11 +8,11 @@ fatplotlib put colors, opacities and line widths behind one `Token("name")` type
 
 ## One theme, two color sets
 
-- A `Theme` is a house style: font families, default sizes in em (`Target` sets what 1em is), default line widths, and colors. Font sets themselves belong to text (jewaniuk/tasks#165).
+- A `Theme` is a house style: font families, default sizes in em (`Target` sets what 1em is), default line widths, and colors. Fonts are named here and typeset by text (see `text.md`).
 - Fonts and widths are defined once, so a figure's geometry is identical in both color sets.
 - Colors come as a **light** and a **dark** set inside the theme, not two themes. Nothing ties a set to an output: papers, slides or anything else may use either.
 - Default widths are what plots fall back on (axis lines, ticks). Anything drawn by hand takes a number, such as `width=0.6 * pt`. There are no named width constants.
-- `Theme(colors=..., font=..., sizes=Sizes(...), widths=Widths(...))`, all keyword-only with defaults, so `Theme()` works and overriding one size keeps the rest. `colors` is the `Colors` subclass itself and `font` one family name (default `"New Computer Modern"`, to match LaTeX papers). `Sizes` (in em): `label`, `tick`, `legend`, `panel`. `Widths` (in pt): `axis`, `tick`, `grid`, `line`. Every field is a `Length`. The lists grow with the plot port (tick length, panel label weight); a separate math font waits for text (jewaniuk/tasks#165).
+- `Theme(colors=..., font=..., math_font=..., preamble=..., sizes=Sizes(...), widths=Widths(...))`, all keyword-only with defaults, so `Theme()` works and overriding one size keeps the rest. `colors` is the `Colors` subclass itself and `font` and `math_font` family names (default `"New Computer Modern Sans"` and `"New Computer Modern Sans Math"`), and `preamble` the user's own typst (default empty). `Sizes` (in em): `label`, `tick`, `legend`, `panel`. `Widths` (in pt): `axis`, `tick`, `grid`, `line`. Every field is a `Length`. The lists grow with the plot port (tick length, panel label weight).
 
 ## Colors
 
