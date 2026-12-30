@@ -1,4 +1,4 @@
-"""The theme a figure is built with: its colors, font, and default text sizes and line widths."""
+"""The theme a figure is built with: its colors, fonts, preamble, and default text sizes and line widths."""
 
 from dataclasses import dataclass
 
@@ -48,12 +48,16 @@ class Theme:
 
     Attributes:
         colors: the project's `Colors` subclass itself, which every named color resolves through
-        font: font family of all text
+        font: font family of text outside math
+        math_font: font family of math, set separately so changing `font` keeps it
+        preamble: the user's own typst, placed before every label's markup after figasso's font rules and macros
         sizes: default text sizes
         widths: default line widths
     """
 
     colors: type[Colors] = Colors
-    font: str = "New Computer Modern"
+    font: str = "New Computer Modern Sans"
+    math_font: str = "New Computer Modern Sans Math"
+    preamble: str = ""
     sizes: Sizes = Sizes()
     widths: Widths = Widths()
